@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zoonotic Febrile Illnesses Misdiagnosed as COVID-19</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+:root {
+  --white:#fff;--ink:#0f1117;--teal:#00b4a2;--teal-light:#e0f7f5;
+  --coral:#ff5c5c;--coral-light:#fff0f0;--amber:#f59e0b;--amber-light:#fffbeb;
+  --indigo:#4f46e5;--indigo-light:#eef2ff;--green:#10b981;--green-light:#ecfdf5;
+  --violet:#7c3aed;--violet-light:#f5f3ff;--pink:#ec4899;--pink-light:#fdf2f8;
+  --sky:#0ea5e9;--sky-light:#f0f9ff;--orange:#f97316;--orange-light:#fff7ed;
+  --gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-200:#e2e8f0;
+  --gray-300:#cbd5e1;--gray-500:#64748b;--gray-700:#334155;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:#fff;color:var(--ink);line-height:1.7;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:200;background:rgba(255,255,255,.96);
+  backdrop-filter:blur(12px);border-bottom:2px solid var(--teal);padding:0 2rem;
+  display:flex;align-items:center;justify-content:space-between;height:60px;}
+.nav-logo{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--teal);text-transform:uppercase;letter-spacing:.1em}
+.nav-links{display:flex;gap:1.2rem;list-style:none;flex-wrap:wrap}
+.nav-links a{font-size:.75rem;font-weight:600;color:var(--gray-700);text-decoration:none;
+  text-transform:uppercase;letter-spacing:.07em;transition:color .2s;white-space:nowrap}
+.nav-links a:hover{color:var(--teal)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  padding:120px 4rem 4rem;background:#fff;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;right:0;width:42%;height:100%;
+  background:linear-gradient(135deg,var(--teal-light) 0%,var(--indigo-light) 100%);
+  clip-path:polygon(15% 0,100% 0,100% 100%,0 100%)}
+.hero-tag{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--teal);
+  text-transform:uppercase;letter-spacing:.15em;margin-bottom:1rem;
+  opacity:0;animation:fadeUp .6s .3s forwards}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.8rem);
+  font-weight:900;line-height:1.15;color:var(--ink);max-width:700px;position:relative;z-index:1;
+  opacity:0;animation:fadeUp .6s .5s forwards}
+.hero h1 span{color:var(--teal)}
+.hero-sub{max-width:580px;font-size:1rem;color:var(--gray-500);margin:1.5rem 0 2rem;
+  position:relative;z-index:1;opacity:0;animation:fadeUp .6s .7s forwards}
+.hero-meta{display:flex;gap:1rem;flex-wrap:wrap;position:relative;z-index:1;
+  opacity:0;animation:fadeUp .6s .9s forwards}
+.meta-item{background:#fff;border:2px solid var(--gray-200);border-radius:12px;
+  padding:.6rem 1rem;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.meta-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--teal)}
+.meta-label{font-size:.7rem;color:var(--gray-500);text-transform:uppercase;letter-spacing:.05em}
+.hero-authors{margin-top:1.5rem;font-size:.78rem;color:var(--gray-500);
+  position:relative;z-index:1;opacity:0;animation:fadeUp .6s 1.1s forwards}
+.hero-authors strong{color:var(--ink)}
+.journal-tag{display:inline-block;background:var(--indigo);color:#fff;font-size:.68rem;
+  font-weight:600;padding:.2rem .7rem;border-radius:20px;margin-top:.4rem;
+  font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em}
+@keyframes fadeUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* SECTIONS */
+section{padding:5rem 4rem}
+.section-title{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:var(--ink);margin-bottom:.4rem}
+.section-line{width:56px;height:4px;background:var(--teal);border-radius:2px;margin-bottom:2rem}
+.section-sub{font-size:.95rem;color:var(--gray-500);max-width:800px;margin-bottom:2rem}
+
+/* OVERVIEW */
+.overview{background:var(--gray-50)}
+.overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.4rem;margin-top:1.5rem}
+.overview-card{background:#fff;border-radius:14px;padding:1.6rem;border:2px solid transparent;
+  box-shadow:0 4px 14px rgba(0,0,0,.06);transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+.overview-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.1)}
+.overview-card.teal{border-color:var(--teal)}.overview-card.coral{border-color:var(--coral)}
+.overview-card.amber{border-color:var(--amber)}.overview-card.indigo{border-color:var(--indigo)}
+.card-icon{font-size:1.8rem;margin-bottom:.8rem}
+.overview-card h3{font-size:.95rem;font-weight:700;margin-bottom:.4rem}
+.overview-card p{font-size:.85rem;color:var(--gray-500)}
+.badge{position:absolute;top:.9rem;right:.9rem;font-family:'DM Mono',monospace;font-size:.65rem;
+  font-weight:500;padding:.2rem .55rem;border-radius:20px}
+.badge.teal{background:var(--teal-light);color:var(--teal)}
+.badge.coral{background:var(--coral-light);color:var(--coral)}
+.badge.amber{background:var(--amber-light);color:var(--amber)}
+.badge.indigo{background:var(--indigo-light);color:var(--indigo)}
+
+/* METHODS */
+.methods-flow{display:flex;gap:.8rem;flex-wrap:wrap;align-items:flex-start;margin-top:1.5rem}
+.flow-step{flex:1;min-width:160px;background:#fff;border-radius:12px;padding:1.3rem;
+  border:2px solid var(--gray-200);text-align:center}
+.step-num{width:32px;height:32px;background:var(--teal);color:#fff;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;margin:0 auto .8rem}
+.flow-step h4{font-size:.9rem;font-weight:600;margin-bottom:.3rem}
+.flow-step p{font-size:.78rem;color:var(--gray-500)}
+.flow-arrow{font-size:1.4rem;color:var(--teal);align-self:center;font-weight:700;padding-top:.3rem}
+.db-badges{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem}
+.db-badge{background:var(--indigo-light);color:var(--indigo);border:2px solid var(--indigo);
+  border-radius:8px;padding:.45rem .9rem;font-family:'DM Mono',monospace;font-size:.78rem;font-weight:500}
+
+/* ══════════════════════════════════════
+   GEOGRAPHIC EXPLORER
+══════════════════════════════════════ */
+.geo-section{background:#fff}
+.geo-controls{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+.country-select-wrap{position:relative}
+.country-select-wrap::after{content:'▾';position:absolute;right:.9rem;top:50%;transform:translateY(-50%);
+  color:var(--teal);pointer-events:none;font-size:.9rem}
+select#countrySelect{appearance:none;background:#fff;border:2px solid var(--teal);
+  border-radius:10px;padding:.6rem 2.5rem .6rem 1rem;font-family:'DM Sans',sans-serif;
+  font-size:.9rem;font-weight:600;color:var(--ink);cursor:pointer;outline:none;
+  box-shadow:0 2px 8px rgba(0,180,162,.15);transition:box-shadow .2s}
+select#countrySelect:hover{box-shadow:0 4px 16px rgba(0,180,162,.25)}
+.geo-reset{background:var(--gray-100);border:2px solid var(--gray-200);border-radius:10px;
+  padding:.6rem 1.2rem;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;
+  color:var(--gray-700);cursor:pointer;transition:all .2s}
+.geo-reset:hover{background:var(--gray-200)}
+
+/* World Map SVG */
+.map-container{position:relative;background:linear-gradient(180deg,#e8f4f8 0%,#c8e8f0 100%);
+  border-radius:20px;border:2px solid var(--gray-200);overflow:hidden;margin-bottom:2rem}
+.world-map-svg{width:100%;height:auto;display:block}
+
+/* Country clusters below map */
+.country-clusters{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-bottom:2rem}
+.country-cluster{background:#fff;border:2px solid var(--gray-200);border-radius:14px;
+  padding:1.2rem;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.country-cluster::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--teal)}
+.country-cluster:hover,.country-cluster.selected{border-color:var(--teal);
+  box-shadow:0 8px 24px rgba(0,180,162,.2);transform:translateY(-2px)}
+.country-cluster.selected{background:var(--teal-light)}
+.cc-flag{font-size:1.5rem;margin-bottom:.4rem}
+.cc-name{font-weight:700;font-size:.95rem;margin-bottom:.2rem}
+.cc-count{font-family:'DM Mono',monospace;font-size:.75rem;color:var(--teal)}
+.cc-diseases{font-size:.72rem;color:var(--gray-500);margin-top:.3rem;line-height:1.5}
+
+/* Country detail panel */
+.country-panel{background:#fff;border:2px solid var(--teal);border-radius:16px;padding:2rem;
+  display:none;animation:fadeIn .3s ease}
+.country-panel.active{display:block}
+.cp-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.cp-flag{font-size:2.5rem}
+.cp-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700}
+.cp-subtitle{font-size:.85rem;color:var(--gray-500)}
+.cp-stat-row{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.cp-stat{background:var(--teal-light);border-radius:10px;padding:.6rem 1rem;text-align:center}
+.cp-stat-n{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--teal)}
+.cp-stat-l{font-size:.7rem;color:var(--gray-500);text-transform:uppercase;letter-spacing:.05em}
+.cp-cases-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.cp-case{background:var(--gray-50);border-radius:12px;padding:1rem;border-left:4px solid var(--teal)}
+.cp-case-num{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--gray-500);margin-bottom:.3rem}
+.cp-case h4{font-size:.88rem;font-weight:700;margin-bottom:.4rem}
+.cp-case-disease{display:inline-block;font-size:.68rem;font-weight:700;
+  padding:.15rem .5rem;border-radius:10px;margin-bottom:.4rem}
+.cp-case p{font-size:.78rem;color:var(--gray-700);line-height:1.5}
+.cp-outcome{margin-top:.4rem;font-size:.72rem;font-weight:700}
+
+/* ══════════════════════════════════════
+   SYMPTOM EXPLORER
+══════════════════════════════════════ */
+.symptom-section{background:var(--gray-50)}
+.symptom-grid{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:2.5rem}
+.sym-chip{display:flex;align-items:center;gap:.5rem;padding:.6rem 1.1rem;
+  border:2px solid var(--gray-200);border-radius:30px;cursor:pointer;background:#fff;
+  font-size:.85rem;font-weight:600;transition:all .2s;user-select:none;position:relative}
+.sym-chip:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.1)}
+.sym-chip.active{color:#fff;border-color:transparent;transform:translateY(-2px);
+  box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.sym-count{font-family:'DM Mono',monospace;font-size:.7rem;padding:.15rem .4rem;
+  border-radius:10px;font-weight:700}
+.sym-chip:not(.active) .sym-count{background:var(--gray-100);color:var(--gray-500)}
+.sym-chip.active .sym-count{background:rgba(255,255,255,.3);color:#fff}
+
+/* Symptom results */
+.sym-results-header{display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;margin-bottom:1.2rem}
+.sym-results-title{font-size:1rem;font-weight:700;color:var(--ink)}
+.sym-clear{background:none;border:2px solid var(--gray-200);border-radius:8px;
+  padding:.35rem .8rem;font-size:.78rem;font-weight:600;cursor:pointer;
+  font-family:'DM Sans',sans-serif;transition:all .2s;color:var(--gray-700)}
+.sym-clear:hover{border-color:var(--coral);color:var(--coral)}
+.sym-matches-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+.sym-match-card{background:#fff;border-radius:12px;padding:1.2rem;
+  border:2px solid var(--gray-200);transition:all .2s;position:relative}
+.sym-match-card.highlighted{border-color:var(--amber);background:var(--amber-light);
+  box-shadow:0 6px 20px rgba(245,158,11,.2)}
+.sym-match-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.smc-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.6rem}
+.smc-case{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--gray-500)}
+.smc-match-count{font-size:.7rem;font-weight:700;padding:.15rem .5rem;
+  border-radius:10px;background:var(--amber-light);color:var(--amber)}
+.smc-disease{font-size:.75rem;font-weight:700;padding:.15rem .5rem;border-radius:10px;margin:.3rem 0}
+.smc-name{font-size:.88rem;font-weight:700;margin-bottom:.4rem}
+.smc-syms{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.5rem}
+.smc-sym{font-size:.68rem;padding:.15rem .45rem;border-radius:10px;border:1px solid;font-weight:500}
+.smc-sym.matched{font-weight:700}
+.no-results{text-align:center;padding:3rem;color:var(--gray-500);font-size:.9rem}
+
+/* Symptom charts */
+.charts-row{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3rem}
+@media(max-width:900px){.charts-row{grid-template-columns:1fr}}
+.chart-card{background:#fff;border-radius:16px;padding:1.5rem;
+  border:2px solid var(--gray-200);box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.chart-title{font-size:.95rem;font-weight:700;margin-bottom:1rem;color:var(--ink)}
+.chart-sub{font-size:.78rem;color:var(--gray-500);margin-bottom:1rem}
+.chart-wrap{position:relative;height:280px}
+.country-symptom-chart{margin-top:3rem}
+.full-chart-card{background:#fff;border-radius:16px;padding:1.5rem;
+  border:2px solid var(--gray-200);box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.full-chart-wrap{position:relative;height:360px;margin-top:1rem}
+
+/* Country filter for chart */
+.chart-country-nav{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.ccn-btn{padding:.35rem .9rem;border:2px solid var(--gray-200);border-radius:20px;
+  font-size:.75rem;font-weight:600;cursor:pointer;background:#fff;
+  font-family:'DM Sans',sans-serif;transition:all .2s;color:var(--gray-700)}
+.ccn-btn.active,.ccn-btn:hover{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+
+/* ══════════════════════════════════════
+   DISEASE DISTRIBUTION
+══════════════════════════════════════ */
+.dist-section{background:#fff}
+.dist-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.1rem;margin-top:1.5rem}
+.dist-card{background:#fff;border-radius:14px;padding:1.3rem;
+  box-shadow:0 4px 12px rgba(0,0,0,.06);display:flex;align-items:center;gap:.9rem;transition:transform .2s}
+.dist-card:hover{transform:translateY(-3px)}
+.dist-circle{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;flex-shrink:0}
+.dist-card h4{font-size:.85rem;font-weight:700;margin-bottom:.15rem}
+.dist-card p{font-size:.73rem;color:var(--gray-500)}
+.bar{height:5px;border-radius:3px;background:var(--gray-100);margin-top:.4rem}
+.bar-fill{height:100%;border-radius:3px;transition:width 1.5s ease}
+
+/* ══════════════════════════════════════
+   COLLAPSIBLE CASE ACCORDIONS
+══════════════════════════════════════ */
+.cases-section{background:var(--gray-50)}
+.case-filter-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem;align-items:center}
+.cf-btn{padding:.45rem 1rem;background:#fff;border:2px solid var(--gray-200);border-radius:8px;
+  font-size:.78rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;color:var(--gray-700)}
+.cf-btn:hover,.cf-btn.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.cases-accordion{display:flex;flex-direction:column;gap:.7rem}
+.acc-item{background:#fff;border:2px solid var(--gray-200);border-radius:14px;overflow:hidden;
+  transition:border-color .2s;display:none}
+.acc-item.visible{display:block;animation:fadeIn .25s ease}
+.acc-item.open{border-color:var(--teal)}
+.acc-header{display:flex;align-items:center;gap:1rem;padding:1rem 1.3rem;cursor:pointer;
+  user-select:none;transition:background .15s}
+.acc-header:hover{background:var(--gray-50)}
+.acc-num{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--gray-500);flex-shrink:0;min-width:52px}
+.acc-disease-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.acc-title{flex:1;font-weight:700;font-size:.9rem}
+.acc-country{font-size:.78rem;color:var(--gray-500);margin-left:auto;flex-shrink:0}
+.acc-outcome{font-size:.72rem;font-weight:700;padding:.15rem .55rem;border-radius:10px;flex-shrink:0}
+.acc-outcome.rec{background:var(--green-light);color:var(--green)}
+.acc-outcome.dec{background:var(--coral-light);color:var(--coral)}
+.acc-chevron{font-size:.9rem;color:var(--gray-400);transition:transform .3s;flex-shrink:0;color:var(--teal)}
+.acc-item.open .acc-chevron{transform:rotate(180deg)}
+
+.acc-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.acc-item.open .acc-body{max-height:800px}
+.acc-content{padding:0 1.3rem 1.3rem;border-top:2px solid var(--gray-100)}
+
+.acc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin:1rem 0}
+.acc-info-block label{display:block;font-size:.65rem;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--gray-500);margin-bottom:.2rem}
+.acc-info-block span{font-size:.85rem;font-weight:600}
+
+.acc-sym-list{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:1rem}
+.acc-sym{background:var(--gray-100);color:var(--gray-700);font-size:.7rem;
+  padding:.18rem .55rem;border-radius:16px}
+
+.acc-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+@media(max-width:600px){.acc-row{grid-template-columns:1fr}}
+
+.acc-box{border-radius:10px;padding:.8rem 1rem;font-size:.82rem}
+.acc-box.exposure{background:var(--amber-light);border-left:3px solid var(--amber)}
+.acc-box.treatment{background:var(--indigo-light);border-left:3px solid var(--indigo)}
+.acc-box.lab{background:var(--sky-light);border-left:3px solid var(--sky)}
+.acc-box strong{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.3rem}
+.acc-box.exposure strong{color:var(--amber)}
+.acc-box.treatment strong{color:var(--indigo)}
+.acc-box.lab strong{color:var(--sky)}
+
+/* EXPOSURE ROUTES */
+.exposure-section{background:var(--gray-50)}
+.exposure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.4rem;margin-top:1.5rem}
+.exposure-card{background:#fff;border-radius:14px;padding:1.6rem;
+  box-shadow:0 4px 14px rgba(0,0,0,.06);border-top:4px solid;transition:transform .2s}
+.exposure-card:hover{transform:translateY(-4px)}
+.exposure-card.animals{border-color:var(--teal)}.exposure-card.environment{border-color:var(--amber)}
+.exposure-card.vector{border-color:var(--coral)}.exposure-card.occupational{border-color:var(--indigo)}
+.exposure-card h3{font-size:.95rem;font-weight:700;margin:.6rem 0 .4rem}
+.exposure-card .icon{font-size:1.8rem}
+.exposure-list{list-style:none;margin-top:.6rem}
+.exposure-list li{font-size:.82rem;color:var(--gray-700);padding:.25rem 0;
+  border-bottom:1px solid var(--gray-100);display:flex;align-items:flex-start;gap:.4rem}
+.exposure-list li::before{content:'→';color:var(--teal);flex-shrink:0;font-weight:700}
+
+/* ONE HEALTH */
+.onehealth{background:linear-gradient(135deg,var(--teal) 0%,#0891b2 100%);color:#fff}
+.onehealth .section-title{color:#fff}
+.onehealth .section-line{background:rgba(255,255,255,.4)}
+.oh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.1rem;margin-top:1.5rem}
+.oh-card{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.28);
+  border-radius:14px;padding:1.4rem;backdrop-filter:blur(5px);transition:background .2s}
+.oh-card:hover{background:rgba(255,255,255,.24)}
+.oh-card .oh-icon{font-size:1.8rem;margin-bottom:.6rem}
+.oh-card h4{font-size:.9rem;font-weight:700;margin-bottom:.4rem}
+.oh-card p{font-size:.8rem;opacity:.9}
+
+/* DIAGNOSTIC ERRORS */
+.errors-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem}
+@media(max-width:700px){.errors-grid{grid-template-columns:1fr}}
+.error-panel{background:#fff;border-radius:14px;padding:1.6rem;
+  border:2px solid var(--gray-200);box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.error-panel h3{font-size:.95rem;font-weight:700;margin-bottom:1rem;display:flex;gap:.5rem;align-items:center}
+.error-item{padding:.65rem .9rem;border-radius:9px;margin-bottom:.5rem;
+  font-size:.82rem;border-left:4px solid}
+.error-item.red{background:var(--coral-light);border-color:var(--coral)}
+.error-item.amber{background:var(--amber-light);border-color:var(--amber)}
+.error-item.green{background:var(--green-light);border-color:var(--green)}
+.error-item.indigo{background:var(--indigo-light);border-color:var(--indigo)}
+
+/* CONCLUSION */
+.conclusion{background:var(--ink);color:#fff}
+.conclusion .section-title{color:#fff}
+.conclusion .section-line{background:var(--teal)}
+.conclusion-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.3rem;margin-top:1.5rem}
+.conclusion-card{background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.12);
+  border-radius:14px;padding:1.6rem;transition:background .2s}
+.conclusion-card:hover{background:rgba(255,255,255,.1)}
+.conclusion-card .c-icon{font-size:1.8rem;margin-bottom:.8rem}
+.conclusion-card h4{font-size:.9rem;font-weight:700;margin-bottom:.4rem;color:var(--teal)}
+.conclusion-card p{font-size:.82rem;opacity:.8;line-height:1.6}
+
+/* FOOTER */
+footer{background:var(--gray-50);padding:2.5rem 4rem;border-top:2px solid var(--gray-200);text-align:center}
+footer p{font-size:.78rem;color:var(--gray-500);margin-bottom:.4rem}
+.doi{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--teal)}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in-view{opacity:1;transform:translateY(0)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* TABLE */
+.summary-table-wrap{overflow-x:auto;margin-top:1.5rem}
+table{width:100%;border-collapse:collapse;font-size:.8rem}
+thead tr{background:var(--teal);color:#fff}
+thead th{padding:.7rem .9rem;text-align:left;font-weight:600;letter-spacing:.04em}
+tbody tr{border-bottom:1px solid var(--gray-200);transition:background .15s}
+tbody tr:hover{background:var(--teal-light)}
+tbody td{padding:.6rem .9rem;vertical-align:top}
+tbody tr:nth-child(even){background:var(--gray-50)}
+tbody tr:nth-child(even):hover{background:var(--teal-light)}
+.table-tag{font-size:.65rem;font-weight:700;padding:.12rem .45rem;border-radius:10px;white-space:nowrap}
+
+/* Disease color classes */
+.tag-murine{background:#fef3c7;color:#d97706}
+.tag-lepto{background:#dbeafe;color:#2563eb}
+.tag-hanta{background:#fce7f3;color:#be185d}
+.tag-lyme{background:#d1fae5;color:#065f46}
+.tag-babesia{background:#ede9fe;color:#7c3aed}
+.tag-anaplasmosis{background:#fee2e2;color:#b91c1c}
+.tag-rickettsia{background:#ffedd5;color:#ea580c}
+.tag-cchf{background:#f0fdf4;color:#15803d}
+
+@media(max-width:768px){
+  section{padding:3rem 1.5rem}
+  .hero{padding:90px 1.5rem 3rem}
+  .hero::before{display:none}
+  nav{padding:0 1rem}
+  .nav-links{display:none}
+  .charts-row{grid-template-columns:1fr}
+}
+
+/* Map pin tooltip */
+.map-pin-group{cursor:pointer}
+.map-pin-group:hover .map-pin-circle{transform:scale(1.2)}
+.map-pin-circle{transition:transform .2s;transform-origin:center}
+.map-tooltip{display:none}
+.map-pin-group:hover .map-tooltip{display:block}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">🦠 Zoonosis × COVID-19 · 2023 Review</div>
+  <ul class="nav-links">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#geo">World Map</a></li>
+    <li><a href="#symptoms">Symptom Explorer</a></li>
+    <li><a href="#distribution">Diseases</a></li>
+    <li><a href="#cases">Cases</a></li>
+    <li><a href="#exposure">Exposure</a></li>
+    <li><a href="#onehealth">One Health</a></li>
+    <li><a href="#conclusion">Conclusion</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <p class="hero-tag">📄 Peer-reviewed Clinical Case Review · Le Infezioni in Medicina · 2023</p>
+  <h1>Zoonotic Febrile Illnesses <span>Misdiagnosed</span> as COVID-19</h1>
+  <p class="hero-sub">18 real-world cases (2020–2022) revealing how pandemic diagnostic bias masked critical zoonotic infections across 7 countries and 4 continents.</p>
+  <div class="hero-meta">
+    <div class="meta-item"><div class="meta-num">18</div><div class="meta-label">Cases</div></div>
+    <div class="meta-item"><div class="meta-num">8</div><div class="meta-label">Diseases</div></div>
+    <div class="meta-item"><div class="meta-num">7</div><div class="meta-label">Countries</div></div>
+    <div class="meta-item"><div class="meta-num">4</div><div class="meta-label">Databases</div></div>
+    <div class="meta-item"><div class="meta-num">2</div><div class="meta-label">Fatalities</div></div>
+  </div>
+  <div class="hero-authors">
+    <strong>Silva-Ramos CR, Mejorano-Fonseca JA, Rodríguez-Morales AJ, Hidalgo M, Faccini-Martínez ÁA</strong><br>
+    Pontificia Universidad Javeriana · Lebanese American University · Hospital Militar Central, Bogotá
+    <br><span class="journal-tag">doi: 10.53854/liim-3102-3</span>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="overview" id="overview">
+  <p class="section-title reveal">Study Overview</p>
+  <div class="section-line"></div>
+  <p class="section-sub reveal">During the COVID-19 pandemic, global diagnostic focus on SARS-CoV-2 created dangerous tunnel vision. COVID-19 presents as an undifferentiated febrile illness without respiratory symptoms in some patients — nearly identical to numerous zoonotic infections endemic to tropical regions. In all 18 cases, the correct diagnosis was only reached after detailed epidemiological history-taking.</p>
+  <div class="overview-grid">
+    <div class="overview-card teal reveal"><span class="badge teal">Core Problem</span><div class="card-icon">🔍</div><h3>Non-Specific Febrile Overlap</h3><p>COVID-19 lacks pathognomonic features. Fever + flu-like symptoms mirror murine typhus, leptospirosis, Hantavirus, Rickettsia — especially without respiratory involvement.</p></div>
+    <div class="overview-card coral reveal"><span class="badge coral">Risk Factor</span><div class="card-icon">🌏</div><h3>Tropical &amp; Endemic Zones</h3><p>Misdiagnosis risk is highest in tropical areas where multiple zoonotic febrile diseases co-circulate alongside SARS-CoV-2, demanding complex differential diagnosis.</p></div>
+    <div class="overview-card amber reveal"><span class="badge amber">Key Finding</span><div class="card-icon">📋</div><h3>Epidemiological History is Key</h3><p>In all 18 cases, the correct diagnosis was only suspected after detailed epidemiological history — animal contacts, travel, occupation, environment.</p></div>
+    <div class="overview-card indigo reveal"><span class="badge indigo">Consequence</span><div class="card-icon">💊</div><h3>Treatment Delayed → Deaths</h3><p>Misdiagnosis delayed specific antibiotic therapies (doxycycline, ceftriaxone, ribavirin), resulting in disease progression and two preventable fatalities.</p></div>
+  </div>
+</section>
+
+<!-- METHODS -->
+<section id="methods">
+  <p class="section-title reveal">Materials &amp; Methods</p>
+  <div class="section-line"></div>
+  <p class="section-sub reveal">Comprehensive literature search across four scientific databases using terms "misdiagnosis", "COVID-19", "febrile". Period: January 1, 2020 – December 31, 2022. Only case reports of a zoonotic febrile illness initially misdiagnosed as COVID-19 were included.</p>
+  <div class="methods-flow reveal">
+    <div class="flow-step"><div class="step-num">1</div><h4>Database Search</h4><p>Four databases with standardised MeSH terms</p></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="step-num">2</div><h4>Study Selection</h4><p>Case reports of zoonotic illness initially diagnosed as COVID-19</p></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="step-num">3</div><h4>Data Extraction</h4><p>Demographics, symptoms, labs, treatment, outcome</p></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="step-num">4</div><h4>Synthesis</h4><p>18 cases from 4 databases included</p></div>
+  </div>
+  <div class="db-badges reveal">
+    <span class="db-badge">PubMed MEDLINE</span><span class="db-badge">EMBASE</span>
+    <span class="db-badge">Scopus</span><span class="db-badge">BVS (Bireme)</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     GEOGRAPHIC EXPLORER
+════════════════════════════════════════ -->
+<section class="geo-section" id="geo">
+  <p class="section-title reveal">🌍 Geographic Case Explorer</p>
+  <div class="section-line"></div>
+  <p class="section-sub reveal">Select a country from the dropdown or click a country cluster card to explore all misdiagnosed zoonotic cases reported from that region. The world map highlights each country's case burden.</p>
+
+  <div class="geo-controls reveal">
+    <div class="country-select-wrap">
+      <select id="countrySelect" onchange="selectCountryByName(this.value)">
+        <option value="">🌐 Show All Countries</option>
+        <option value="USA">🇺🇸 United States (10 cases)</option>
+        <option value="Turkey">🇹🇷 Turkey (2 cases)</option>
+        <option value="Germany">🇩🇪 Germany (1 case)</option>
+        <option value="India">🇮🇳 India (1 case)</option>
+        <option value="Brazil">🇧🇷 Brazil (1 case)</option>
+        <option value="Iran">🇮🇷 Iran (1 case)</option>
+        <option value="Martinique">🇲🇶 Martinique (1 case)</option>
+      </select>
+    </div>
+    <button class="geo-reset" onclick="selectCountryByName('')">↺ Reset</button>
+    <span id="geoStatus" style="font-size:.82rem;color:var(--gray-500);font-style:italic">Showing all 18 cases across 7 countries</span>
+  </div>
+
+  <!-- SVG WORLD MAP -->
+  <div class="map-container reveal">
+    <svg class="world-map-svg" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="pinShadow"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="rgba(0,0,0,0.3)"/></filter>
+      </defs>
+      <!-- Ocean -->
+      <rect width="1000" height="500" fill="#cce8f0"/>
+      <!-- Simplified continent shapes -->
+      <!-- North America -->
+      <path d="M 60 60 L 280 60 L 290 100 L 270 130 L 250 160 L 240 190 L 220 220 L 200 260 L 170 280 L 140 270 L 110 240 L 80 200 L 65 160 L 55 110 Z" fill="#d4e8c2" stroke="#aac9a0" stroke-width="1"/>
+      <!-- Central America / Caribbean -->
+      <path d="M 200 260 L 230 270 L 235 290 L 215 295 L 195 280 Z" fill="#d4e8c2" stroke="#aac9a0" stroke-width="1"/>
+      <!-- Martinique (tiny) -->
+      <circle cx="253" cy="280" r="4" fill="#d4e8c2" stroke="#aac9a0" stroke-width="1"/>
+      <!-- South America -->
+      <path d="M 200 290 L 280 280 L 310 300 L 330 360 L 320 430 L 290 460 L 250 450 L 220 420 L 200 380 L 190 340 L 185 310 Z" fill="#d4e8c2" stroke="#aac9a0" stroke-width="1"/>
+      <!-- Europe -->
+      <path d="M 430 50 L 520 50 L 530 80 L 510 110 L 480 120 L 450 110 L 430 90 Z" fill="#d4e8c2" stroke="#aac9a0" stroke-width="1"/>
+      <!-- Africa -->
+      <path d="M 450 130 L 560 130 L 570 200 L 560 300 L 530 380 L 490 400 L 460 380 L 440 300 L 430 200 L 440 160 Z" fill="#d4e8c2" stroke="#aac9a0" stroke-width="1"/>
+      <!-- Middle East -->
+      <path d="M 530 100 L 610 100 L 620 140 L 580 160 L 540 150 L 530 130 Z" fill="#d4e8c2" stroke="#aac9a0" stroke-width="1"/>
+      <!-- Central/South Asia -->
+      <path d="M 610 80 L 720 80 L 730 120 L 720 160 L 680 180 L 640 175 L 610 160 L 600 130 L 605 100 Z" fill="#d4e8c2" stroke="#aac9a0" stroke-width="1"/>
+      <!-- East Asia -->
+      <path d="M 720 60 L 850 60 L 860 130 L 820 160 L 760 155 L 730 130 L 725 90 Z" fill="#d4e8c2" stroke="#aac9a0" stroke-width="1"/>
+      <!-- Southeast Asia -->
+      <path d="M 730 160 L 820 155 L 830 200 L 790 220 L 750 210 L 730 190 Z" fill="#d4e8c2" stroke="#aac9a0" stroke-width="1"/>
+      <!-- Australia -->
+      <path d="M 760 280 L 880 280 L 890 360 L 840 390 L 790 370 L 760 340 L 755 310 Z" fill="#d4e8c2" stroke="#aac9a0" stroke-width="1"/>
+      <!-- Grid lines (subtle) -->
+      <line x1="0" y1="250" x2="1000" y2="250" stroke="rgba(0,100,150,.1)" stroke-width="1" stroke-dasharray="5,5"/>
+      <line x1="500" y1="0" x2="500" y2="500" stroke="rgba(0,100,150,.1)" stroke-width="1" stroke-dasharray="5,5"/>
+      <!-- Equator label -->
+      <text x="10" y="246" font-size="9" fill="rgba(0,100,150,.4)" font-family="monospace">EQUATOR</text>
+
+      <!-- ── COUNTRY PINS ── -->
+      <!-- USA -->
+      <g class="map-pin-group" onclick="selectCountry('USA')" id="pin-USA">
+        <circle class="map-pin-circle" cx="165" cy="140" r="24" fill="rgba(0,180,162,.9)" stroke="#fff" stroke-width="3" filter="url(#pinShadow)"/>
+        <text x="165" y="136" text-anchor="middle" font-size="12" fill="#fff" font-weight="700" font-family="sans-serif">10</text>
+        <text x="165" y="148" text-anchor="middle" font-size="7" fill="rgba(255,255,255,.85)" font-family="sans-serif">CASES</text>
+        <text x="165" y="178" text-anchor="middle" font-size="10" fill="#0f1117" font-weight="700" font-family="sans-serif">🇺🇸 USA</text>
+      </g>
+      <!-- Germany -->
+      <g class="map-pin-group" onclick="selectCountry('Germany')" id="pin-Germany">
+        <circle class="map-pin-circle" cx="477" cy="75" r="17" fill="rgba(79,70,229,.9)" stroke="#fff" stroke-width="2.5" filter="url(#pinShadow)"/>
+        <text x="477" y="71" text-anchor="middle" font-size="11" fill="#fff" font-weight="700" font-family="sans-serif">1</text>
+        <text x="477" y="81" text-anchor="middle" font-size="6.5" fill="rgba(255,255,255,.85)" font-family="sans-serif">CASE</text>
+        <text x="477" y="105" text-anchor="middle" font-size="9" fill="#0f1117" font-weight="700" font-family="sans-serif">🇩🇪 Germany</text>
+      </g>
+      <!-- Turkey -->
+      <g class="map-pin-group" onclick="selectCountry('Turkey')" id="pin-Turkey">
+        <circle class="map-pin-circle" cx="568" cy="108" r="20" fill="rgba(239,68,68,.9)" stroke="#fff" stroke-width="2.5" filter="url(#pinShadow)"/>
+        <text x="568" y="104" text-anchor="middle" font-size="12" fill="#fff" font-weight="700" font-family="sans-serif">2</text>
+        <text x="568" y="114" text-anchor="middle" font-size="7" fill="rgba(255,255,255,.85)" font-family="sans-serif">CASES</text>
+        <text x="568" y="138" text-anchor="middle" font-size="9" fill="#0f1117" font-weight="700" font-family="sans-serif">🇹🇷 Turkey</text>
+      </g>
+      <!-- Iran -->
+      <g class="map-pin-group" onclick="selectCountry('Iran')" id="pin-Iran">
+        <circle class="map-pin-circle" cx="600" cy="125" r="17" fill="rgba(245,158,11,.9)" stroke="#fff" stroke-width="2.5" filter="url(#pinShadow)"/>
+        <text x="600" y="121" text-anchor="middle" font-size="11" fill="#fff" font-weight="700" font-family="sans-serif">1</text>
+        <text x="600" y="131" text-anchor="middle" font-size="6.5" fill="rgba(255,255,255,.85)" font-family="sans-serif">CASE</text>
+        <text x="600" y="152" text-anchor="middle" font-size="9" fill="#0f1117" font-weight="700" font-family="sans-serif">🇮🇷 Iran</text>
+      </g>
+      <!-- India -->
+      <g class="map-pin-group" onclick="selectCountry('India')" id="pin-India">
+        <circle class="map-pin-circle" cx="660" cy="158" r="17" fill="rgba(16,185,129,.9)" stroke="#fff" stroke-width="2.5" filter="url(#pinShadow)"/>
+        <text x="660" y="154" text-anchor="middle" font-size="11" fill="#fff" font-weight="700" font-family="sans-serif">1</text>
+        <text x="660" y="164" text-anchor="middle" font-size="6.5" fill="rgba(255,255,255,.85)" font-family="sans-serif">CASE</text>
+        <text x="660" y="185" text-anchor="middle" font-size="9" fill="#0f1117" font-weight="700" font-family="sans-serif">🇮🇳 India</text>
+      </g>
+      <!-- Brazil -->
+      <g class="map-pin-group" onclick="selectCountry('Brazil')" id="pin-Brazil">
+        <circle class="map-pin-circle" cx="252" cy="360" r="17" fill="rgba(124,58,237,.9)" stroke="#fff" stroke-width="2.5" filter="url(#pinShadow)"/>
+        <text x="252" y="356" text-anchor="middle" font-size="11" fill="#fff" font-weight="700" font-family="sans-serif">1</text>
+        <text x="252" y="366" text-anchor="middle" font-size="6.5" fill="rgba(255,255,255,.85)" font-family="sans-serif">CASE</text>
+        <text x="252" y="388" text-anchor="middle" font-size="9" fill="#0f1117" font-weight="700" font-family="sans-serif">🇧🇷 Brazil</text>
+      </g>
+      <!-- Martinique -->
+      <g class="map-pin-group" onclick="selectCountry('Martinique')" id="pin-Martinique">
+        <circle class="map-pin-circle" cx="253" cy="270" r="14" fill="rgba(236,72,153,.9)" stroke="#fff" stroke-width="2" filter="url(#pinShadow)"/>
+        <text x="253" y="266" text-anchor="middle" font-size="10" fill="#fff" font-weight="700" font-family="sans-serif">1</text>
+        <text x="253" y="275" text-anchor="middle" font-size="6" fill="rgba(255,255,255,.85)" font-family="sans-serif">CASE</text>
+        <text x="253" y="295" text-anchor="middle" font-size="8" fill="#0f1117" font-weight="700" font-family="sans-serif">🇲🇶 Martinique</text>
+      </g>
+
+      <!-- Legend -->
+      <rect x="10" y="430" width="220" height="58" rx="8" fill="rgba(255,255,255,.85)"/>
+      <text x="20" y="447" font-size="9" font-weight="700" fill="#0f1117" font-family="sans-serif">CASE COUNT LEGEND</text>
+      <circle cx="22" cy="460" r="7" fill="rgba(0,180,162,.9)"/><text x="34" y="464" font-size="8" fill="#334155" font-family="sans-serif">10+ cases</text>
+      <circle cx="80" cy="460" r="7" fill="rgba(239,68,68,.9)"/><text x="92" y="464" font-size="8" fill="#334155" font-family="sans-serif">2 cases</text>
+      <circle cx="130" cy="460" r="7" fill="rgba(79,70,229,.9)"/><text x="142" y="464" font-size="8" fill="#334155" font-family="sans-serif">1 case</text>
+      <text x="20" y="478" font-size="8" fill="#64748b" font-family="sans-serif">Click any pin to explore country data</text>
+    </svg>
+  </div>
+
+  <!-- COUNTRY CLUSTER CARDS -->
+  <div class="country-clusters" id="countryClusters">
+    <!-- rendered by JS -->
+  </div>
+
+  <!-- COUNTRY DETAIL PANEL -->
+  <div class="country-panel" id="countryPanel">
+    <!-- rendered by JS -->
+  </div>
+</section>
+
+<!-- DISEASE DISTRIBUTION -->
+<section class="dist-section" id="distribution">
+  <p class="section-title reveal">Disease Distribution — 18 Cases</p>
+  <div class="section-line"></div>
+  <div class="dist-grid">
+    <div class="dist-card reveal"><div class="dist-circle" style="background:#fef3c7;color:#d97706">7</div><div><h4>Murine Typhus</h4><p>Rickettsia typhi · Cases 2–8</p><div class="bar"><div class="bar-fill" style="width:38.9%;background:#d97706"></div></div></div></div>
+    <div class="dist-card reveal"><div class="dist-circle" style="background:#dbeafe;color:#2563eb">4</div><div><h4>Leptospirosis</h4><p>Leptospira spp. · Cases 1,12,16,17</p><div class="bar"><div class="bar-fill" style="width:22.2%;background:#2563eb"></div></div></div></div>
+    <div class="dist-card reveal"><div class="dist-circle" style="background:#fce7f3;color:#be185d">2</div><div><h4>Hantavirus</h4><p>Orthohantavirus · Cases 13,14</p><div class="bar"><div class="bar-fill" style="width:11.1%;background:#be185d"></div></div></div></div>
+    <div class="dist-card reveal"><div class="dist-circle" style="background:#d1fae5;color:#065f46">1</div><div><h4>Lyme + Babesiosis</h4><p>Co-infection · Case 9</p><div class="bar"><div class="bar-fill" style="width:5.6%;background:#065f46"></div></div></div></div>
+    <div class="dist-card reveal"><div class="dist-circle" style="background:#ede9fe;color:#7c3aed">1</div><div><h4>Babesiosis</h4><p>Babesia microti · Case 10</p><div class="bar"><div class="bar-fill" style="width:5.6%;background:#7c3aed"></div></div></div></div>
+    <div class="dist-card reveal"><div class="dist-circle" style="background:#fee2e2;color:#b91c1c">1</div><div><h4>Anaplasmosis</h4><p>A. phagocytophilum · Case 11</p><div class="bar"><div class="bar-fill" style="width:5.6%;background:#b91c1c"></div></div></div></div>
+    <div class="dist-card reveal"><div class="dist-circle" style="background:#ffedd5;color:#ea580c">1</div><div><h4>SFG Rickettsiosis</h4><p>Spotted Fever Group · Case 18</p><div class="bar"><div class="bar-fill" style="width:5.6%;background:#ea580c"></div></div></div></div>
+    <div class="dist-card reveal"><div class="dist-circle" style="background:#f0fdf4;color:#15803d">1</div><div><h4>CCHF</h4><p>Crimean-Congo HF · Case 15</p><div class="bar"><div class="bar-fill" style="width:5.6%;background:#15803d"></div></div></div></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SYMPTOM EXPLORER
+════════════════════════════════════════ -->
+<section class="symptom-section" id="symptoms">
+  <p class="section-title reveal">🩺 Symptom Cluster Explorer</p>
+  <div class="section-line"></div>
+  <p class="section-sub reveal">Click one or more symptoms to see which cases across different countries present with those symptoms — and which zoonotic diseases they represent. Hover over a matched case to see full symptom overlap. Use the charts below to explore frequency by country.</p>
+
+  <div class="symptom-grid reveal" id="symptomGrid">
+    <!-- rendered by JS -->
+  </div>
+
+  <div class="sym-results-header">
+    <span class="sym-results-title" id="symResultTitle">Select symptoms above to filter cases</span>
+    <button class="sym-clear" onclick="clearSymptoms()">✕ Clear</button>
+  </div>
+  <div class="sym-matches-grid" id="symMatchGrid">
+    <!-- rendered by JS -->
+  </div>
+
+  <!-- CHARTS -->
+  <div class="charts-row" style="margin-top:3rem">
+    <div class="chart-card reveal">
+      <div class="chart-title">🟢 Cases per Country</div>
+      <div class="chart-sub">Total misdiagnosed cases reported from each country</div>
+      <div class="chart-wrap"><canvas id="casesByCountryChart"></canvas></div>
+    </div>
+    <div class="chart-card reveal">
+      <div class="chart-title">🟡 Disease Breakdown (Pie)</div>
+      <div class="chart-sub">Proportion of each zoonotic disease across all 18 cases</div>
+      <div class="chart-wrap"><canvas id="diseasePieChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="country-symptom-chart reveal">
+    <div class="full-chart-card">
+      <div class="chart-title">📊 Symptom Frequency by Country</div>
+      <div class="chart-sub">Select a country to see the most common symptoms reported in cases from that country</div>
+      <div class="chart-country-nav" id="chartCountryNav">
+        <!-- rendered by JS -->
+      </div>
+      <div class="full-chart-wrap"><canvas id="symptomByCountryChart"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     COLLAPSIBLE CASE ACCORDIONS
+════════════════════════════════════════ -->
+<section class="cases-section" id="cases">
+  <p class="section-title reveal">📂 Case Summaries — Expandable Panels</p>
+  <div class="section-line"></div>
+  <p class="section-sub reveal">Click any case to expand detailed information including symptoms, exposure route, laboratory findings, treatment pathway, and outcome. Filter by disease category.</p>
+
+  <div class="case-filter-row reveal">
+    <button class="cf-btn active" onclick="filterAccordion('all',this)">All (18)</button>
+    <button class="cf-btn" onclick="filterAccordion('murine',this)">🐀 Murine Typhus (7)</button>
+    <button class="cf-btn" onclick="filterAccordion('lepto',this)">💧 Leptospirosis (4)</button>
+    <button class="cf-btn" onclick="filterAccordion('hanta',this)">🫁 Hantavirus (2)</button>
+    <button class="cf-btn" onclick="filterAccordion('tick',this)">🕷️ Tick-borne (3)</button>
+    <button class="cf-btn" onclick="filterAccordion('cchf',this)">🩸 CCHF (1)</button>
+    <button class="cf-btn" onclick="filterAccordion('fatal',this)">❌ Fatal Only (2)</button>
+  </div>
+
+  <div class="cases-accordion reveal" id="casesAccordion">
+    <!-- rendered by JS -->
+  </div>
+</section>
+
+<!-- SUMMARY TABLE -->
+<section style="background:#fff" id="table">
+  <p class="section-title reveal">Summary Table — 18 Cases</p>
+  <div class="section-line"></div>
+  <div class="summary-table-wrap reveal">
+    <table>
+      <thead><tr><th>Case</th><th>Age/Sex</th><th>Country</th><th>Final Diagnosis</th><th>Key Symptoms</th><th>Key Lab</th><th>Treatment</th><th>Outcome</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>35 M</td><td>🇩🇪 Germany</td><td><span class="table-tag tag-lepto">Leptospirosis</span></td><td>Fever, jaundice, myalgia</td><td>↑AST/ALT, ↑Cr, Thrombocytopenia</td><td>Ceftriaxone</td><td>✅</td></tr>
+        <tr><td>2</td><td>25 M</td><td>🇺🇸 USA</td><td><span class="table-tag tag-murine">Murine Typhus</span></td><td>Fever, headache, myalgia, chills</td><td>Bandemia, Lymphopenia, ↑ESR</td><td>Doxycycline</td><td>✅</td></tr>
+        <tr><td>3–8</td><td>9–14 (peds)</td><td>🇺🇸 USA</td><td><span class="table-tag tag-murine">Murine Typhus</span></td><td>Fever, rash, tachycardia (6/6)</td><td>↑Liver enzymes, Ferritin (all)</td><td>Doxycycline (4/6)</td><td>✅ All</td></tr>
+        <tr><td>9</td><td>36 M</td><td>🇺🇸 USA</td><td><span class="table-tag tag-lyme">Lyme + Babesiosis</span></td><td>Erythema migrans, heart block</td><td>IgG/IgM Borrelia +</td><td>Ceftriaxone + Doxy</td><td>✅</td></tr>
+        <tr><td>10</td><td>69 F</td><td>🇺🇸 USA</td><td><span class="table-tag tag-babesia">Babesiosis</span></td><td>Fever, weakness, anorexia</td><td>Blood smear + PCR B. microti</td><td>Azithromycin + Atovaquone</td><td>✅</td></tr>
+        <tr><td>11</td><td>56 M</td><td>🇺🇸 USA</td><td><span class="table-tag tag-anaplasmosis">Anaplasmosis</span></td><td>Fever, rigors, joint pain</td><td>A. phagocytophilum PCR+</td><td>None (self-limited)</td><td>✅</td></tr>
+        <tr><td>12</td><td>23 M</td><td>🇮🇳 India</td><td><span class="table-tag tag-lepto">Leptospirosis</span></td><td>SpO₂ 62%, respiratory failure</td><td>Hyperbilirubinemia, Leptospira IgM+</td><td>Doxycycline (delayed)</td><td>❌ Death</td></tr>
+        <tr><td>13</td><td>57 M</td><td>🇹🇷 Turkey</td><td><span class="table-tag tag-hanta">Hantavirus HFRS</span></td><td>Fever, oliguria, thrombocytopenia</td><td>↑Cr/Urea, Hantavirus IgM/IgG+</td><td>Supportive</td><td>✅</td></tr>
+        <tr><td>14</td><td>24 M</td><td>🇧🇷 Brazil</td><td><span class="table-tag tag-hanta">Hantavirus HPS</span></td><td>Hemoptysis, respiratory failure</td><td>Thrombocytopenia, PCR+</td><td>O₂ + Amox/Clav</td><td>❌ Death</td></tr>
+        <tr><td>15</td><td>41 M</td><td>🇮🇷 Iran</td><td><span class="table-tag tag-cchf">CCHF</span></td><td>Fever, melena, hemorrhage</td><td>↑PTT, CCHF PCR+</td><td>Ribavirin</td><td>✅</td></tr>
+        <tr><td>16</td><td>83 F</td><td>🇲🇶 Martinique</td><td><span class="table-tag tag-lepto">Leptospirosis</span></td><td>Dyspnea, SpO₂ 88%, diarrhea</td><td>IgM anti-Leptospira 1:6400</td><td>Amoxicillin + Steroids</td><td>✅</td></tr>
+        <tr><td>17</td><td>3 M</td><td>🇹🇷 Turkey</td><td><span class="table-tag tag-lepto">Leptospirosis</span></td><td>Fever, abdominal pain, cough</td><td>Leptospira PCR+</td><td>Cefotaxime + Doxy</td><td>✅</td></tr>
+        <tr><td>18</td><td>72 F</td><td>🇺🇸 USA</td><td><span class="table-tag tag-rickettsia">SFG Rickettsiosis</span></td><td>Rash, retinal vasculitis</td><td>IgG 1:1024; IgM >1:64</td><td>Doxycycline</td><td>✅</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- EXPOSURE ROUTES -->
+<section class="exposure-section" id="exposure">
+  <p class="section-title reveal">🔬 Human Exposure Routes</p>
+  <div class="section-line"></div>
+  <p class="section-sub reveal">Detailed epidemiological history was the key diagnostic trigger in all 18 cases. Understanding how humans acquire these infections — through animals, environments, vectors, or occupation — is the cornerstone of One Health-informed differential diagnosis.</p>
+  <div class="exposure-grid">
+    <div class="exposure-card animals reveal"><span class="icon">🐕</span><h3>Direct Animal Contact</h3><ul class="exposure-list"><li>Dogs as flea hosts for R. typhi — Cases 2–8, 18</li><li>Dog ownership in tick-endemic areas — Case 18</li><li>Rodents as Leptospira reservoir — Cases 1, 16, 17</li><li>Livestock/farm animals shedding Leptospira — Cases 12, 17</li><li>Opossums and cats in murine typhus cycle</li></ul></div>
+    <div class="exposure-card environment reveal"><span class="icon">🌿</span><h3>Environmental &amp; Geographic</h3><ul class="exposure-list"><li>Gardening (soil/water, rodent excreta) — Case 1</li><li>Abandoned warehouse (rodent infestation) — Case 14</li><li>Rural/village farming environments — Case 17</li><li>Endemic island geography (Martinique) — Case 16</li><li>Travel to CCHF-endemic region (Iraq) — Case 15</li></ul></div>
+    <div class="exposure-card vector reveal"><span class="icon">🕷️</span><h3>Arthropod Vectors</h3><ul class="exposure-list"><li>Ixodes scapularis — Lyme, Babesiosis, Anaplasmosis (Cases 9–11)</li><li>Ctenocephalides felis (cat fleas on dogs) — Murine typhus (Cases 2–8)</li><li>Amblyomma maculatum — SFG Rickettsiosis (Case 18)</li><li>Hyalomma ticks — CCHF transmission (Case 15)</li></ul></div>
+    <div class="exposure-card occupational reveal"><span class="icon">👷</span><h3>Occupational &amp; Recreational</h3><ul class="exposure-list"><li>Dog trainer (flea exposure) — Case 2</li><li>Farming / agricultural work — Cases 12, 17</li><li>Nursing (healthcare environment) — Case 1</li><li>Gardening (soil contact) — Case 1</li><li>Travel to endemic countries — Case 15</li></ul></div>
+  </div>
+</section>
+
+<!-- ONE HEALTH -->
+<section class="onehealth" id="onehealth">
+  <p class="section-title reveal">🌐 One Health Perspective</p>
+  <div class="section-line"></div>
+  <p class="reveal" style="opacity:.9;max-width:800px;margin-bottom:1rem">All 18 misdiagnosed zoonotic diseases arise at the intersection of human health, animal reservoirs, and shared environments — the foundation of One Health thinking.</p>
+  <div class="oh-grid">
+    <div class="oh-card reveal"><div class="oh-icon">🐾</div><h4>Animal Reservoirs</h4><p>Rodents, dogs, opossums, cattle all serve as critical reservoir hosts shedding pathogens into shared environments.</p></div>
+    <div class="oh-card reveal"><div class="oh-icon">🌍</div><h4>Shared Environments</h4><p>Farms, gardens, forests, coastal zones, and abandoned buildings are transmission hotspots identified in these 18 cases.</p></div>
+    <div class="oh-card reveal"><div class="oh-icon">🩺</div><h4>Human Clinical Impact</h4><p>Delayed recognition causes treatment failure. Doxycycline, ceftriaxone, and ribavirin are lifesaving only when prescribed early.</p></div>
+    <div class="oh-card reveal"><div class="oh-icon">🐕</div><h4>Veterinary Surveillance</h4><p>Dogs served as sentinel hosts in multiple cases. Flea infestation on pets and tick burdens are direct human risk indicators.</p></div>
+    <div class="oh-card reveal"><div class="oh-icon">📡</div><h4>Surveillance Gaps</h4><p>COVID-19 overwhelmed diagnostic bandwidth. Zoonotic surveillance was deprioritised — illustrating how pandemic bias masks endemic threats.</p></div>
+    <div class="oh-card reveal"><div class="oh-icon">🔬</div><h4>Diagnostic Integration</h4><p>Integrating zoonotic serology panels alongside SARS-CoV-2 testing would dramatically reduce misdiagnosis rates in endemic areas.</p></div>
+  </div>
+</section>
+
+<!-- DIAGNOSTIC ERRORS -->
+<section id="errors">
+  <p class="section-title reveal">⚠️ Diagnostic Error Analysis</p>
+  <div class="section-line"></div>
+  <div class="errors-grid">
+    <div class="error-panel reveal">
+      <h3>🔴 Drivers of Misdiagnosis</h3>
+      <div class="error-item red"><strong>Clinical Anchoring Bias</strong> — COVID-19 dominated clinical thinking in 2020–2022, causing premature diagnostic closure in all 18 cases.</div>
+      <div class="error-item red"><strong>Non-specific Symptom Overlap</strong> — Fever, myalgia, headache, and cough are shared across COVID-19, murine typhus, leptospirosis, and hantavirus.</div>
+      <div class="error-item red"><strong>Missing Epidemiological History</strong> — Zoonotic etiology was only considered after detailed questioning about animal exposure, travel, or occupation.</div>
+      <div class="error-item red"><strong>MIS-C Mimicry in Children</strong> — 6 pediatric murine typhus cases were classified as MIS-C due to SARS-CoV-2 — a dangerous misclassification.</div>
+      <div class="error-item red"><strong>False-Negative SARS-CoV-2 Tests</strong> — Repeated negative COVID-19 PCR results delayed consideration of alternative diagnoses.</div>
+    </div>
+    <div class="error-panel reveal">
+      <h3>✅ Corrective Diagnostic Clues</h3>
+      <div class="error-item green"><strong>Jaundice + Renal Failure → Leptospirosis</strong> — Hepatorenal syndrome pattern should always trigger Leptospira serology.</div>
+      <div class="error-item green"><strong>Rash + Fever → Rickettsial Disease</strong> — Murine typhus and SFG rash were attributed to COVID-19 skin manifestations, delaying treatment.</div>
+      <div class="error-item green"><strong>Thrombocytopenia + Renal Decline → Hantavirus</strong> — HFRS triad in endemic areas should prompt immediate Hantavirus serology.</div>
+      <div class="error-item amber"><strong>Hemorrhagic Signs → CCHF</strong> — Melena + coffee ground vomitus + ↑PTT in returning traveller was the definitive trigger.</div>
+      <div class="error-item indigo"><strong>Tick Bite + Heart Block → Lyme Carditis</strong> — Erythema migrans misdiagnosed as cellulitis; bradycardia triggered correct workup.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<section class="conclusion" id="conclusion">
+  <p class="section-title reveal">Conclusions &amp; Recommendations</p>
+  <div class="section-line"></div>
+  <div class="conclusion-grid">
+    <div class="conclusion-card reveal"><div class="c-icon">🧭</div><h4>COVID-19 ≠ Default Diagnosis</h4><p>COVID-19 must remain a differential, but must not be the automatic first or only diagnosis for undifferentiated fever in tropical regions.</p></div>
+    <div class="conclusion-card reveal"><div class="c-icon">📋</div><h4>Epidemiological History is Critical</h4><p>In every single one of 18 cases, correct diagnosis was reached only after detailed history revealed animal contacts, occupational risks, travel, or environmental exposures.</p></div>
+    <div class="conclusion-card reveal"><div class="c-icon">💊</div><h4>Timely Therapy Saves Lives</h4><p>Both deaths were linked to delayed diagnosis. Doxycycline, ceftriaxone, and ribavirin require prompt initiation — empirically if necessary in endemic settings.</p></div>
+    <div class="conclusion-card reveal"><div class="c-icon">🔬</div><h4>Expand Diagnostic Panels</h4><p>Request Leptospira serology, Rickettsia antibodies, blood smears, tick-borne PCR, and Hantavirus IgM alongside SARS-CoV-2 testing in febrile tropical patients.</p></div>
+    <div class="conclusion-card reveal"><div class="c-icon">🐾</div><h4>Veterinary + Public Health Integration</h4><p>Flea-infested dogs, tick-carrying pets, rodent-contaminated environments. Veterinary and human health systems must communicate — One Health in action.</p></div>
+    <div class="conclusion-card reveal"><div class="c-icon">🌐</div><h4>Post-Pandemic Surveillance Reform</h4><p>Zoonotic disease surveillance infrastructure must be rebuilt and maintained. Pandemic preparedness should include preserving endemic disease monitoring.</p></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Silva-Ramos CR, Mejorano-Fonseca JA, Rodríguez-Morales AJ, Hidalgo M, Faccini-Martínez ÁA</strong></p>
+  <p>"Zoonotic febrile illnesses misdiagnosed as COVID-19: a review of reported clinical cases"</p>
+  <p><em>Le Infezioni in Medicina</em>, n. 2, 151–162, 2023 · Received 13 March 2023 · Accepted 12 May 2023</p>
+  <p class="doi">doi: 10.53854/liim-3102-3</p>
+  <p style="margin-top:.8rem;font-size:.7rem">Web report prepared for academic purposes — MPH AI Course · Veterinary Medicine &amp; One Health perspective</p>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════
+     JAVASCRIPT DATA + INTERACTIONS
+════════════════════════════════════════════════════════ -->
+<script>
+// ══════════════════════════════════════
+// DATA
+// ══════════════════════════════════════
+const CASES = [
+  {
+    id:1, num:"01", country:"Germany", flag:"🇩🇪", cat:"lepto", diseaseKey:"lepto",
+    disease:"Leptospirosis", agent:"Leptospira spp.",
+    age:"35", sex:"M", profile:"35-year-old Male Nurse, Chronic Smoker",
+    initDx:"COVID-19 (clinical)", outcome:"recovered",
+    symptoms:["Fever","Sore throat","Cough","Body aches","Jaundice","Myalgia","Tachycardia","Acute liver failure","Kidney failure","Thrombocytopenia"],
+    exposure:"Gardening (soil/water contact with rodent excreta — Leptospira entry via skin/mucous membranes)",
+    lab:"Thrombocytopenia, Leukocytosis, ↑AST/ALT/GGT, ↑Cr, ↑Urea, ↑Bilirubin, Hypoalbuminemia",
+    treatment:"Hydration + Ceftriaxone",
+    exposureType:"environmental"
+  },
+  {
+    id:2, num:"02", country:"USA", flag:"🇺🇸", cat:"murine", diseaseKey:"murine",
+    disease:"Murine Typhus", agent:"Rickettsia typhi",
+    age:"25", sex:"M", profile:"25-year-old Male Dog Trainer",
+    initDx:"Viral syndrome + COVID-19", outcome:"recovered",
+    symptoms:["Fever","Headache","Myalgia","Chills","Vomiting","Diarrhea","Cough","Dizziness","Fatigue","Lymphopenia","Tachycardia"],
+    exposure:"Occupational — dog trainer; dogs as incidental flea hosts for R. typhi (Ctenocephalides felis)",
+    lab:"Bandemia, Lymphopenia, ↑ESR",
+    treatment:"Doxycycline",
+    exposureType:"animal"
+  },
+  {
+    id:"3–8", num:"03–08", country:"USA", flag:"🇺🇸", cat:"murine", diseaseKey:"murine",
+    disease:"Murine Typhus (Outbreak)", agent:"Rickettsia typhi",
+    age:"9–14", sex:"6 Pediatric", profile:"6 Pediatric Cases (Ages 9–14) — MIS-C Mimicry",
+    initDx:"MIS-C (SARS-CoV-2)", outcome:"recovered",
+    symptoms:["Fever","Rash","Tachycardia","Tachypnea","Myalgia","Cough","Abdominal pain","Sore throat","Vomiting","Diarrhea","Fatigue","↑Ferritin","↑D-dimer"],
+    exposure:"All 6 had dog exposure; 2/6 reported canine flea infestation — primary vector for R. typhi",
+    lab:"↑AST/ALT/LDH, ↑Ferritin, ↑D-dimer, ↑CRP, ↑Procalcitonin (all 6/6)",
+    treatment:"Doxycycline (4/6); 2 recovered without Rx",
+    exposureType:"animal"
+  },
+  {
+    id:9, num:"09", country:"USA", flag:"🇺🇸", cat:"tick", diseaseKey:"lyme",
+    disease:"Lyme Borreliosis + Babesiosis", agent:"Borrelia burgdorferi + Babesia microti",
+    age:"36", sex:"M", profile:"36-year-old Male — Tick-borne Co-infection",
+    initDx:"Cellulitis → COVID-19", outcome:"recovered",
+    symptoms:["Fever","Erythema migrans","Myalgia","Stiff neck","Fatigue","Bradycardia","Heart block","Dyspnea","Palpitations","Low back pain","Paresthesias"],
+    exposure:"Ixodes scapularis tick bite in Lyme-endemic Westchester County, NY — Ixodes ticks carry both Borrelia and Babesia",
+    lab:"IgG/IgM immunoblot for B. burgdorferi positive; B. microti PCR positive",
+    treatment:"Ceftriaxone + Doxycycline",
+    exposureType:"vector"
+  },
+  {
+    id:10, num:"10", country:"USA", flag:"🇺🇸", cat:"tick", diseaseKey:"babesia",
+    disease:"Babesiosis", agent:"Babesia microti",
+    age:"69", sex:"F", profile:"69-year-old Female — Tick Bite History",
+    initDx:"COVID-19 (PCR negative at 14 days)", outcome:"recovered",
+    symptoms:["Fever","Weakness","Anorexia"],
+    exposure:"History of tick bites in Lyme-endemic area (Westchester County); B. microti transmitted by Ixodes scapularis",
+    lab:"Blood smear + PCR positive for B. microti",
+    treatment:"Azithromycin + Atovaquone",
+    exposureType:"vector"
+  },
+  {
+    id:11, num:"11", country:"USA", flag:"🇺🇸", cat:"tick", diseaseKey:"anaplasmosis",
+    disease:"Human Granulocytic Anaplasmosis", agent:"Anaplasma phagocytophilum",
+    age:"56", sex:"M", profile:"56-year-old Male — Self-limiting Tick-borne Disease",
+    initDx:"COVID-19 (PCR ×2 negative)", outcome:"recovered",
+    symptoms:["Fever","Rigors","Headache","Joint pain"],
+    exposure:"Tick bite history in endemic area (Westchester County, NY); same Ixodes vector as Lyme and Babesiosis",
+    lab:"A. phagocytophilum PCR+; IgG 1:320; IgM >1:256",
+    treatment:"None — self-limited clinical course",
+    exposureType:"vector"
+  },
+  {
+    id:12, num:"12", country:"India", flag:"🇮🇳", cat:"lepto", diseaseKey:"lepto",
+    disease:"Leptospirosis", agent:"Leptospira spp.",
+    age:"23", sex:"M", profile:"23-year-old Male Farmer — FATAL OUTCOME",
+    initDx:"COVID-19 pneumonia", outcome:"deceased",
+    symptoms:["Fever","Shortness of breath","Yellow expectoration","Loose stools","SpO₂ 62%","Tachypnea","Respiratory failure","Hyperbilirubinemia"],
+    exposure:"Occupational farming — soil/water contact with Leptospira-contaminated environments; rodent excreta routes",
+    lab:"Leukocytosis, Neutrophilia, Lymphopenia, ↑Urea/Cr, ↑Bilirubin, ↑AST/ALT/ALP; Leptospira IgM ELISA >2× normal",
+    treatment:"Doxycycline given but diagnosis confirmed post-mortem — treatment too delayed",
+    exposureType:"occupational"
+  },
+  {
+    id:13, num:"13", country:"Turkey", flag:"🇹🇷", cat:"hanta", diseaseKey:"hanta",
+    disease:"Hantavirus HFRS", agent:"Orthohantavirus",
+    age:"57", sex:"M", profile:"57-year-old Male — Contact with COVID-19 Case",
+    initDx:"COVID-19 (contact history)", outcome:"recovered",
+    symptoms:["Fever","Fatigue","Hyporexia","Myalgia","Arthralgia","Oliguria","Tachycardia","Thrombocytopenia"],
+    exposure:"Endemic region (Giresun, Turkey); inhalation of aerosols contaminated with rodent excreta (Apodemus flavicollis)",
+    lab:"Leukocytosis, Thrombocytopenia, ↑Urea/Cr, ↑CRP, ↑D-dimer, ↑Ferritin, ↑AST; Hantavirus IgM/IgG positive (immunofluorescence)",
+    treatment:"Hydration + Supportive therapy",
+    exposureType:"environmental"
+  },
+  {
+    id:14, num:"14", country:"Brazil", flag:"🇧🇷", cat:"hanta", diseaseKey:"hanta",
+    disease:"Hantavirus Cardiopulmonary Syndrome", agent:"Orthohantavirus (Andes-like)",
+    age:"24", sex:"M", profile:"24-year-old Male — Abandoned Warehouse Visit — FATAL",
+    initDx:"Influenza-like → COVID-19 (ICU)", outcome:"deceased",
+    symptoms:["Fever","Headache","Dry cough","Diarrhea","Hyporexia","Hemoptysis","Tachycardia","Dyspnea","SpO₂ 90%","Prostration","Respiratory failure"],
+    exposure:"Visited abandoned warehouse during travel to Paraná/Santa Catarina — high rodent infestation risk; aerosol transmission of Andes-like orthohantavirus",
+    lab:"Normal WBC with left shift, Bandemia, Thrombocytopenia, ↑AST/ALT; Orthohantavirus PCR confirmed post-mortem",
+    treatment:"O₂ therapy, amoxicillin/clavulanic acid, oseltamivir — no specific antiviral",
+    exposureType:"environmental"
+  },
+  {
+    id:15, num:"15", country:"Iran", flag:"🇮🇷", cat:"cchf", diseaseKey:"cchf",
+    disease:"Crimean-Congo Hemorrhagic Fever", agent:"CCHF Orthonairovirus",
+    age:"41", sex:"M", profile:"41-year-old Male — Travel to Iraq",
+    initDx:"COVID-19 (conservative Rx)", outcome:"recovered",
+    symptoms:["Fever","Myalgia","Malaise","Coffee ground vomitus","Melena","Thrombocytopenia","Hemorrhagic signs"],
+    exposure:"Travel to Karbala, Iraq — CCHF Level 1 endemic country; Hyalomma tick bite likely; fatality rate up to 73%",
+    lab:"Thrombocytopenia, ↑PTT, ↑AST/ALT, ↑Ferritin, ↑LDH, ↑D-dimer, ↑CRP; CCHF ELISA IgG/IgM + PCR positive",
+    treatment:"Ribavirin (antiviral)",
+    exposureType:"vector"
+  },
+  {
+    id:16, num:"16", country:"Martinique", flag:"🇲🇶", cat:"lepto", diseaseKey:"lepto",
+    disease:"Pulmonary Leptospirosis", agent:"Leptospira spp.",
+    age:"83", sex:"F", profile:"83-year-old Female — 'False Negative' PCR",
+    initDx:"Severe COVID-19 pneumonia", outcome:"recovered",
+    symptoms:["Fever","Dyspnea","Myalgia","Arthralgia","Diarrhea","SpO₂ 88%","Lymphopenia","Thrombocytopenia"],
+    exposure:"Contact with rats in garden; Martinique island leptospirosis endemic; Rattus rattus as major urban reservoir",
+    lab:"Lymphopenia, Thrombocytopenia, ↑Cr/BUN, ↑CRP, ↑AST/ALT; ELISA IgM anti-Leptospira 1:6400; retrospective PCR positive",
+    treatment:"Amoxicillin + Steroid therapy",
+    exposureType:"animal"
+  },
+  {
+    id:17, num:"17", country:"Turkey", flag:"🇹🇷", cat:"lepto", diseaseKey:"lepto",
+    disease:"Leptospirosis", agent:"Leptospira spp.",
+    age:"3", sex:"M", profile:"3-year-old Male — Youngest Case in Review",
+    initDx:"COVID-19 (domestic contact history)", outcome:"recovered",
+    symptoms:["Fever","Cough","Weakness","Abdominal pain","Tachycardia","Tachypnea","Thrombocytopenia","↑CRP"],
+    exposure:"Family lived in rural village and worked as farmers; soil/water contact with Leptospira from farm animals and rodents",
+    lab:"Mild thrombocytopenia, ↑CRP; Leptospira PCR positive",
+    treatment:"Hydration + Cefotaxime + Doxycycline",
+    exposureType:"occupational"
+  },
+  {
+    id:18, num:"18", country:"USA", flag:"🇺🇸", cat:"tick", diseaseKey:"rickettsia",
+    disease:"SFG Rickettsiosis", agent:"Spotted Fever Group Rickettsia",
+    age:"72", sex:"F", profile:"72-year-old Female Dog Owner — Ocular Complications",
+    initDx:"Influenza → Viral illness → COVID-19", outcome:"recovered",
+    symptoms:["Fever","Myalgia","Fatigue","Dry cough","Diffuse rash","Oral lesions","Arthralgia","Headache","Mental fogginess","Retinal vasculitis","Blurry vision"],
+    exposure:"Dog ownership in SFG Rickettsia-endemic coastal SC; dog roamed backyard; indirect tick exposure via Amblyomma maculatum",
+    lab:"Hyponatremia, ↑AST/ALT, ↑CRP; IgG 1:1024; IgM >1:64 against SFG rickettsiae",
+    treatment:"Doxycycline (empiric tick-borne panel ordered)",
+    exposureType:"animal"
+  }
+];
+
+// Country data
+const COUNTRIES = {
+  "USA": {
+    flag:"🇺🇸", cases: CASES.filter(c=>c.country==="USA"),
+    color:"rgba(0,180,162,.9)", summary:"10 cases spanning 5 disease categories including a 6-case pediatric murine typhus outbreak and tick-borne disease cluster in Westchester County, NY."
+  },
+  "Turkey": {
+    flag:"🇹🇷", cases: CASES.filter(c=>c.country==="Turkey"),
+    color:"rgba(239,68,68,.9)", summary:"2 cases — Hantavirus HFRS in Giresun and Leptospirosis in a pediatric farming family in Mardin."
+  },
+  "Germany": {
+    flag:"🇩🇪", cases: CASES.filter(c=>c.country==="Germany"),
+    color:"rgba(79,70,229,.9)", summary:"1 case — Leptospirosis in a 35-year-old nurse misdiagnosed as COVID-19; gardening was the probable exposure route."
+  },
+  "India": {
+    flag:"🇮🇳", cases: CASES.filter(c=>c.country==="India"),
+    color:"rgba(16,185,129,.9)", summary:"1 case — Fatal leptospirosis in a young farmer. Delayed diagnosis due to COVID-19 anchoring bias led to preventable death."
+  },
+  "Brazil": {
+    flag:"🇧🇷", cases: CASES.filter(c=>c.country==="Brazil"),
+    color:"rgba(124,58,237,.9)", summary:"1 case — Fatal hantavirus cardiopulmonary syndrome. Patient visited an abandoned warehouse during travel; diagnosis confirmed post-mortem."
+  },
+  "Iran": {
+    flag:"🇮🇷", cases: CASES.filter(c=>c.country==="Iran"),
+    color:"rgba(245,158,11,.9)", summary:"1 case — Crimean-Congo hemorrhagic fever following travel to Iraq. Hemorrhagic manifestations triggered the correct diagnosis; ribavirin was lifesaving."
+  },
+  "Martinique": {
+    flag:"🇲🇶", cases: CASES.filter(c=>c.country==="Martinique"),
+    color:"rgba(236,72,153,.9)", summary:"1 case — Pulmonary leptospirosis in an elderly patient with rat exposure in the garden. Multiple false-negative SARS-CoV-2 tests caused prolonged misdiagnosis."
+  }
+};
+
+// Symptom data
+const ALL_SYMPTOMS = [
+  {name:"Fever", icon:"🌡️", color:"#ef4444", bg:"#fee2e2"},
+  {name:"Myalgia", icon:"💪", color:"#f97316", bg:"#ffedd5"},
+  {name:"Cough", icon:"😮‍💨", color:"#8b5cf6", bg:"#ede9fe"},
+  {name:"Headache", icon:"🤯", color:"#3b82f6", bg:"#dbeafe"},
+  {name:"Fatigue", icon:"😴", color:"#64748b", bg:"#f1f5f9"},
+  {name:"Rash", icon:"🔴", color:"#ec4899", bg:"#fce7f3"},
+  {name:"Diarrhea", icon:"🌊", color:"#0ea5e9", bg:"#e0f2fe"},
+  {name:"Tachycardia", icon:"❤️", color:"#dc2626", bg:"#fef2f2"},
+  {name:"Dyspnea", icon:"🫁", color:"#7c3aed", bg:"#f5f3ff"},
+  {name:"Jaundice", icon:"🟡", color:"#ca8a04", bg:"#fef9c3"},
+  {name:"Arthralgia", icon:"🦴", color:"#84cc16", bg:"#f7fee7"},
+  {name:"Thrombocytopenia", icon:"🔬", color:"#0891b2", bg:"#cffafe"},
+  {name:"Vomiting", icon:"🤢", color:"#16a34a", bg:"#dcfce7"},
+  {name:"Rigors", icon:"🥶", color:"#1d4ed8", bg:"#dbeafe"},
+  {name:"Hemorrhagic signs", icon:"🩸", color:"#b91c1c", bg:"#fee2e2"},
+];
+
+const DISEASE_COLORS = {
+  lepto:"#2563eb", murine:"#d97706", hanta:"#be185d",
+  lyme:"#065f46", babesia:"#7c3aed", anaplasmosis:"#b91c1c",
+  rickettsia:"#ea580c", cchf:"#15803d"
+};
+const DISEASE_BG = {
+  lepto:"#dbeafe", murine:"#fef3c7", hanta:"#fce7f3",
+  lyme:"#d1fae5", babesia:"#ede9fe", anaplasmosis:"#fee2e2",
+  rickettsia:"#ffedd5", cchf:"#f0fdf4"
+};
+
+// ══════════════════════════════════════
+// COUNTRY CLUSTERS
+// ══════════════════════════════════════
+function renderCountryClusters(){
+  const el = document.getElementById("countryClusters");
+  el.innerHTML = Object.entries(COUNTRIES).map(([name, d]) => {
+    const diseases = [...new Set(d.cases.map(c=>c.disease))].join(", ");
+    return `<div class="country-cluster" id="cc-${name}" onclick="selectCountry('${name}')">
+      <div class="cc-flag">${d.flag}</div>
+      <div class="cc-name">${name}</div>
+      <div class="cc-count">${d.cases.length} case${d.cases.length>1?"s":""}</div>
+      <div class="cc-diseases">${diseases}</div>
+    </div>`;
+  }).join("");
+}
+
+function selectCountry(name){
+  // Sync dropdown
+  document.getElementById("countrySelect").value = name;
+  // Highlight cluster cards
+  document.querySelectorAll(".country-cluster").forEach(el=>{
+    el.classList.remove("selected");
+    if(el.id === "cc-"+name) el.classList.add("selected");
+  });
+  // Dim unselected pins
+  document.querySelectorAll(".map-pin-group").forEach(g=>{
+    g.style.opacity = (!name || g.id==="pin-"+name) ? "1" : "0.35";
+  });
+  renderCountryPanel(name);
+  if(name) document.getElementById("countryPanel").scrollIntoView({behavior:"smooth",block:"nearest"});
+  document.getElementById("geoStatus").textContent = name
+    ? `Showing ${COUNTRIES[name].cases.length} case(s) from ${name}`
+    : `Showing all 18 cases across 7 countries`;
+}
+function selectCountryByName(name){ selectCountry(name); }
+
+function renderCountryPanel(name){
+  const panel = document.getElementById("countryPanel");
+  if(!name){ panel.classList.remove("active"); return; }
+  const d = COUNTRIES[name];
+  const diseases = [...new Set(d.cases.map(c=>c.disease))];
+  const recovered = d.cases.filter(c=>c.outcome==="recovered").length;
+  const deceased = d.cases.filter(c=>c.outcome==="deceased").length;
+
+  panel.innerHTML = `
+    <div class="cp-header">
+      <span class="cp-flag">${d.flag}</span>
+      <div>
+        <div class="cp-title">${name}</div>
+        <div class="cp-subtitle">${d.summary}</div>
+      </div>
+    </div>
+    <div class="cp-stat-row">
+      <div class="cp-stat"><div class="cp-stat-n">${d.cases.length}</div><div class="cp-stat-l">Total Cases</div></div>
+      <div class="cp-stat"><div class="cp-stat-n">${diseases.length}</div><div class="cp-stat-l">Diseases</div></div>
+      <div class="cp-stat"><div class="cp-stat-n" style="color:var(--green)">${recovered}</div><div class="cp-stat-l">Recovered</div></div>
+      <div class="cp-stat"><div class="cp-stat-n" style="color:var(--coral)">${deceased}</div><div class="cp-stat-l">Deceased</div></div>
+    </div>
+    <div class="cp-cases-grid">
+      ${d.cases.map(c=>`
+        <div class="cp-case">
+          <div class="cp-case-num">CASE ${c.num} · ${c.flag} ${c.country}</div>
+          <div class="cp-case-disease" style="background:${DISEASE_BG[c.diseaseKey]};color:${DISEASE_COLORS[c.diseaseKey]}">${c.disease}</div>
+          <h4>${c.profile}</h4>
+          <p><strong>Symptoms:</strong> ${c.symptoms.slice(0,5).join(", ")}${c.symptoms.length>5?"…":""}</p>
+          <p><strong>Exposure:</strong> ${c.exposure.substring(0,100)}...</p>
+          <p><strong>Treatment:</strong> ${c.treatment}</p>
+          <div class="cp-outcome" style="color:${c.outcome==='recovered'?'var(--green)':'var(--coral)'}">
+            ${c.outcome==='recovered'?'✅ Recovered':'❌ Deceased'}
+          </div>
+        </div>
+      `).join("")}
+    </div>`;
+  panel.classList.add("active");
+}
+
+// ══════════════════════════════════════
+// SYMPTOM EXPLORER
+// ══════════════════════════════════════
+let activeSymptoms = new Set();
+
+function renderSymptomChips(){
+  const el = document.getElementById("symptomGrid");
+  el.innerHTML = ALL_SYMPTOMS.map(s => {
+    const count = CASES.filter(c=>c.symptoms.some(sy=>sy.toLowerCase().includes(s.name.toLowerCase()))).length;
+    return `<div class="sym-chip" id="sc-${s.name.replace(/\s/g,'')}"
+      style="border-color:${s.color}20"
+      onclick="toggleSymptom('${s.name}')"
+      title="Click to filter — appears in ${count} of 18 cases">
+      <span>${s.icon}</span>
+      <span>${s.name}</span>
+      <span class="sym-count">${count}</span>
+    </div>`;
+  }).join("");
+}
+
+function toggleSymptom(name){
+  const chip = document.getElementById("sc-"+name.replace(/\s/g,''));
+  const s = ALL_SYMPTOMS.find(x=>x.name===name);
+  if(activeSymptoms.has(name)){
+    activeSymptoms.delete(name);
+    chip.classList.remove("active");
+    chip.style.background="#fff";
+    chip.style.borderColor=s.color+"20";
+  } else {
+    activeSymptoms.add(name);
+    chip.classList.add("active");
+    chip.style.background=s.color;
+    chip.style.borderColor=s.color;
+  }
+  renderSymptomMatches();
+}
+
+function clearSymptoms(){
+  activeSymptoms.clear();
+  ALL_SYMPTOMS.forEach(s=>{
+    const chip = document.getElementById("sc-"+s.name.replace(/\s/g,''));
+    if(chip){ chip.classList.remove("active"); chip.style.background="#fff"; chip.style.borderColor=s.color+"20"; }
+  });
+  renderSymptomMatches();
+}
+
+function renderSymptomMatches(){
+  const grid = document.getElementById("symMatchGrid");
+  const title = document.getElementById("symResultTitle");
+  if(activeSymptoms.size===0){
+    title.textContent = "Select symptoms above to filter cases";
+    grid.innerHTML = `<div class="no-results" style="grid-column:1/-1">
+      <div style="font-size:2rem;margin-bottom:.5rem">🔍</div>
+      Click one or more symptom chips above to find matching cases across countries
+    </div>`;
+    return;
+  }
+  const symArr = [...activeSymptoms];
+  const matched = CASES.map(c=>{
+    const matchedSyms = symArr.filter(s=>c.symptoms.some(cs=>cs.toLowerCase().includes(s.toLowerCase())));
+    return {...c, matchCount: matchedSyms.length, matchedSyms};
+  }).filter(c=>c.matchCount>0).sort((a,b)=>b.matchCount-a.matchCount);
+
+  title.textContent = `${matched.length} case${matched.length!==1?"s":""} match selected symptom(s): ${symArr.join(", ")}`;
+
+  if(matched.length===0){
+    grid.innerHTML = `<div class="no-results" style="grid-column:1/-1">No cases match all selected symptoms. Try different combinations.</div>`;
+    return;
+  }
+
+  grid.innerHTML = matched.map(c => {
+    const dc = DISEASE_COLORS[c.diseaseKey];
+    const dbg = DISEASE_BG[c.diseaseKey];
+    const symChips = c.symptoms.map(sy=>{
+      const isMatch = symArr.some(s=>sy.toLowerCase().includes(s.toLowerCase()));
+      const sData = ALL_SYMPTOMS.find(x=>x.name.toLowerCase()===sy.toLowerCase().split(" ")[0]) || {color:"#64748b",bg:"#f1f5f9"};
+      return `<span class="smc-sym ${isMatch?"matched":""}" style="background:${isMatch?sData.bg:"#f1f5f9"};color:${isMatch?sData.color:"#64748b"};border-color:${isMatch?sData.color+"40":"#e2e8f0"}">${sy}</span>`;
+    }).join("");
+    return `<div class="sym-match-card ${c.matchCount===symArr.length?"highlighted":""}">
+      <div class="smc-head">
+        <span class="smc-case">CASE ${c.num} · ${c.flag} ${c.country}</span>
+        <span class="smc-match-count">${c.matchCount}/${symArr.length} matched</span>
+      </div>
+      <div class="smc-disease" style="background:${dbg};color:${dc}">${c.disease}</div>
+      <div class="smc-name">${c.profile}</div>
+      <div class="smc-syms">${symChips}</div>
+    </div>`;
+  }).join("");
+}
+
+// ══════════════════════════════════════
+// CHARTS
+// ══════════════════════════════════════
+function initCharts(){
+  // Cases by Country
+  const byCountry = Object.entries(COUNTRIES).map(([n,d])=>({name:n,count:d.cases.length,flag:d.flag}));
+  new Chart(document.getElementById("casesByCountryChart"),{
+    type:"bar",
+    data:{
+      labels: byCountry.map(x=>`${x.flag} ${x.name}`),
+      datasets:[{
+        label:"Cases",
+        data: byCountry.map(x=>x.count),
+        backgroundColor:["rgba(0,180,162,.8)","rgba(239,68,68,.8)","rgba(79,70,229,.8)","rgba(16,185,129,.8)","rgba(124,58,237,.8)","rgba(245,158,11,.8)","rgba(236,72,153,.8)"],
+        borderRadius:8,borderSkipped:false
+      }]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},
+      tooltip:{callbacks:{label:ctx=>`${ctx.raw} case${ctx.raw>1?"s":""}`}}},
+      scales:{y:{beginAtZero:true,ticks:{stepSize:1},grid:{color:"rgba(0,0,0,.05)"}},
+        x:{grid:{display:false}}}}
+  });
+
+  // Disease Pie
+  const diseases = [
+    {label:"Murine Typhus (7)",val:7,color:"#d97706"},
+    {label:"Leptospirosis (4)",val:4,color:"#2563eb"},
+    {label:"Hantavirus (2)",val:2,color:"#be185d"},
+    {label:"Lyme+Babesiosis (1)",val:1,color:"#065f46"},
+    {label:"Babesiosis (1)",val:1,color:"#7c3aed"},
+    {label:"Anaplasmosis (1)",val:1,color:"#b91c1c"},
+    {label:"SFG Rickettsiosis (1)",val:1,color:"#ea580c"},
+    {label:"CCHF (1)",val:1,color:"#15803d"},
+  ];
+  new Chart(document.getElementById("diseasePieChart"),{
+    type:"doughnut",
+    data:{labels:diseases.map(d=>d.label),datasets:[{data:diseases.map(d=>d.val),
+      backgroundColor:diseases.map(d=>d.color),borderWidth:3,borderColor:"#fff",hoverOffset:8}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:"55%",
+      plugins:{legend:{position:"right",labels:{font:{size:10},padding:10,boxWidth:12}}}}
+  });
+
+  // Symptom by Country chart
+  initSymptomCountryChart("USA");
+}
+
+let symCountryChartInst = null;
+function initSymptomCountryChart(country){
+  // Get symptom frequencies for selected country
+  const cases = COUNTRIES[country]?.cases || [];
+  const symCounts = ALL_SYMPTOMS.map(s=>{
+    const cnt = cases.filter(c=>c.symptoms.some(sy=>sy.toLowerCase().includes(s.name.toLowerCase()))).length;
+    return {name:s.name,count:cnt,icon:s.icon,color:s.color,bg:s.bg};
+  }).filter(x=>x.count>0).sort((a,b)=>b.count-a.count);
+
+  if(symCountryChartInst) symCountryChartInst.destroy();
+  symCountryChartInst = new Chart(document.getElementById("symptomByCountryChart"),{
+    type:"bar",
+    data:{
+      labels: symCounts.map(s=>`${s.icon} ${s.name}`),
+      datasets:[{
+        label:`Cases with symptom in ${country}`,
+        data: symCounts.map(s=>s.count),
+        backgroundColor: symCounts.map(s=>s.color+"cc"),
+        borderColor: symCounts.map(s=>s.color),
+        borderWidth:2,borderRadius:8,borderSkipped:false
+      }]
+    },
+    options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},
+        tooltip:{callbacks:{label:ctx=>`${ctx.raw} of ${cases.length} cases in ${country}`}}},
+      scales:{x:{beginAtZero:true,max:cases.length,ticks:{stepSize:1},grid:{color:"rgba(0,0,0,.05)"}},
+        y:{grid:{display:false}}}}
+  });
+}
+
+function renderChartCountryNav(){
+  const nav = document.getElementById("chartCountryNav");
+  nav.innerHTML = Object.entries(COUNTRIES).map(([n,d])=>`
+    <button class="ccn-btn ${n==="USA"?"active":""}" onclick="switchChartCountry('${n}',this)">
+      ${d.flag} ${n} (${d.cases.length})
+    </button>`).join("");
+}
+
+function switchChartCountry(name, btn){
+  document.querySelectorAll(".ccn-btn").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  initSymptomCountryChart(name);
+}
+
+// ══════════════════════════════════════
+// ACCORDION CASES
+// ══════════════════════════════════════
+function renderAccordion(){
+  const el = document.getElementById("casesAccordion");
+  el.innerHTML = CASES.map((c,i)=>{
+    const dc = DISEASE_COLORS[c.diseaseKey];
+    const dbg = DISEASE_BG[c.diseaseKey];
+    const symChips = c.symptoms.map(s=>`<span class="acc-sym">${s}</span>`).join("");
+    return `<div class="acc-item visible" id="acc-${i}" data-cat="${c.cat}" data-outcome="${c.outcome}">
+      <div class="acc-header" onclick="toggleAccordion(${i})">
+        <span class="acc-num">CASE ${c.num}</span>
+        <span class="acc-disease-dot" style="background:${dc}"></span>
+        <span class="acc-title">${c.profile}</span>
+        <span class="acc-country">${c.flag} ${c.country}</span>
+        <span class="acc-outcome ${c.outcome==="recovered"?"rec":"dec"}">${c.outcome==="recovered"?"✅ Recovered":"❌ Deceased"}</span>
+        <span class="acc-chevron">▼</span>
+      </div>
+      <div class="acc-body">
+        <div class="acc-content">
+          <div class="acc-grid">
+            <div class="acc-info-block"><label>Final Diagnosis</label><span style="color:${dc}">${c.disease}</span></div>
+            <div class="acc-info-block"><label>Pathogen</label><span>${c.agent}</span></div>
+            <div class="acc-info-block"><label>Age / Sex</label><span>${c.age} ${c.sex}</span></div>
+            <div class="acc-info-block"><label>Initial Misdiagnosis</label><span>${c.initDx}</span></div>
+          </div>
+          <div style="margin-bottom:.6rem;font-size:.8rem;font-weight:600;color:var(--gray-700)">Symptoms Reported:</div>
+          <div class="acc-sym-list">${symChips}</div>
+          <div class="acc-row">
+            <div class="acc-box exposure"><strong>⚠️ Exposure Route</strong>${c.exposure}</div>
+            <div class="acc-box treatment"><strong>💊 Treatment</strong>${c.treatment}</div>
+          </div>
+          <div class="acc-box lab"><strong>🔬 Key Laboratory Findings</strong>${c.lab}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function toggleAccordion(i){
+  const item = document.getElementById("acc-"+i);
+  const wasOpen = item.classList.contains("open");
+  item.classList.toggle("open", !wasOpen);
+}
+
+function filterAccordion(cat, btn){
+  document.querySelectorAll(".cf-btn").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  document.querySelectorAll(".acc-item").forEach(el=>{
+    let show = false;
+    if(cat==="all") show=true;
+    else if(cat==="fatal") show = el.dataset.outcome==="deceased";
+    else if(cat==="tick") show = ["tick"].includes(el.dataset.cat);
+    else show = el.dataset.cat===cat;
+    el.classList.toggle("visible", show);
+    if(!show) el.classList.remove("open");
+  });
+}
+
+// ══════════════════════════════════════
+// SCROLL REVEAL
+// ══════════════════════════════════════
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add("in-view"); });
+},{threshold:0.08});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+// Animate bars
+const barObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll(".bar-fill").forEach(b=>{
+        const w=b.style.width; b.style.width="0";
+        setTimeout(()=>b.style.width=w,100);
+      });
+    }
+  });
+},{threshold:.2});
+document.querySelectorAll(".dist-card").forEach(el=>barObs.observe(el));
+
+// ══════════════════════════════════════
+// INIT
+// ══════════════════════════════════════
+document.addEventListener("DOMContentLoaded", ()=>{
+  renderCountryClusters();
+  renderSymptomChips();
+  renderSymptomMatches();
+  renderAccordion();
+  renderChartCountryNav();
+  setTimeout(()=>{ initCharts(); }, 300);
+});
+</script>
+</body>
+</html>
